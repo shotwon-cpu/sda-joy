@@ -1838,13 +1838,9 @@
 
     window.extractYouTubeId = function(url) {
       if (!url) return null;
-      let cleanUrl = url.trim(); 
-      const match = cleanUrl.match(/^.*(youtu.be\/|v\/|u\/\w\/|embed\/|watch\?v=|&v=)([^#&?]*).*/);
-      if (match && match[2]) {
-        let videoId = match[2].trim().substring(0, 11); 
-        if (videoId.length === 11) return videoId;
-      }
-      return null;
+      const cleanUrl = String(url).trim();
+      const match = cleanUrl.match(/^.*(?:youtu\.be\/|v\/|u\/\w\/|embed\/|live\/|watch\?v=|&v=)([^#&?]{11}).*/);
+      return (match && match[1]) ? match[1] : null;
     };
 
     // 🔴 [수정] 강사 탭 및 실시간 방송 탭 전환 제어
@@ -1893,19 +1889,19 @@
 
       let embedSrc = "";
 
-      // 1. 🔴 교회 실시간 방송 탭 선택 시
       if (window.currentTab === 'live') {
-        const liveUrl = (data && data.youtube_live && data.youtube_live.trim() !== '') 
-                        ? data.youtube_live.trim() 
-                        : (window.liveStreamConfig.youtube_url || "").trim();
-        const channelId = (window.liveStreamConfig.channel_id || "").trim();
-        const videoId = window.extractYouTubeId(liveUrl);
+        const rawLiveSource =
+          (data && data.youtube_live && data.youtube_live.trim()) ||
+          (window.liveStreamConfig.youtube_url && window.liveStreamConfig.youtube_url.trim()) ||
+          (window.liveStreamConfig.channel_id && window.liveStreamConfig.channel_id.trim()) ||
+          "";
 
-        if (videoId) {
-          embedSrc = `https://www.youtube.com/embed/${videoId}?autoplay=1&rel=0`;
-        } else if (channelId) {
-          // 채널 ID가 설정되어 있으면 해당 채널의 현재 진행 중인 라이브를 자동으로 가져옴!
-          embedSrc = `https://www.youtube.com/embed/live_stream?channel=${encodeURIComponent(channelId)}&autoplay=1&rel=0`;
+        const liveVideoId = window.extractYouTubeId(rawLiveSource);
+
+        if (liveVideoId) {
+          embedSrc = `https://www.youtube.com/embed/${liveVideoId}?autoplay=1&rel=0`;
+        } else if (rawLiveSource.startsWith("UC")) {
+          embedSrc = `https://www.youtube.com/embed/live_stream?channel=${encodeURIComponent(rawLiveSource)}&autoplay=1&rel=0`;
         }
 
         if (embedSrc) {
@@ -1927,7 +1923,6 @@
             };
           }, 200);
         } else {
-          // 아직 라이브 URL이나 채널 ID가 설정되지 않았을 때 안내 화면
           if (newTabBtn) newTabBtn.classList.add('opacity-50', 'pointer-events-none');
           player.src = "";
           player.classList.add('hidden');
@@ -1941,7 +1936,6 @@
         return;
       }
 
-      // 2. 일반 강사 A, B, C 녹화 영상 탭 선택 시
       let targetUrl = (window.currentTab === 'a') ? data.youtube_a : (window.currentTab === 'b') ? data.youtube_b : data.youtube_c;
       const videoId = window.extractYouTubeId(targetUrl);
       
@@ -2286,29 +2280,24 @@
       let targetUrl = "";
 
       if (window.currentTab === 'live') {
-        targetUrl = (data && data.youtube_live && data.youtube_live.trim() !== '') 
-                    ? data.youtube_live.trim() 
-                    : (window.liveStreamConfig.youtube_url || "").trim();
-        const channelId = (window.liveStreamConfig.channel_id || "").trim();
-        
-        if (!targetUrl && channelId) {
-          targetUrl = `https://www.youtube.com/channel/${channelId}/live`;
-        }
+        targetUrl =
+          (data && data.youtube_live && data.youtube_live.trim()) ||
+          (window.liveStreamConfig.youtube_url && window.liveStreamConfig.youtube_url.trim()) ||
+          (window.liveStreamConfig.channel_id && window.liveStreamConfig.channel_id.trim()) ||
+          "";
       } else {
         targetUrl = (window.currentTab === 'a') ? data.youtube_a : (window.currentTab === 'b') ? data.youtube_b : data.youtube_c;
       }
 
       const videoId = window.extractYouTubeId(targetUrl);
-      const channelId = (window.liveStreamConfig.channel_id || "").trim();
-      
       let embedUrlToOpen = "";
       let pageTitle = "교과해설 영상";
 
       if (videoId) {
         embedUrlToOpen = `https://www.youtube.com/embed/${videoId}?autoplay=1&rel=0`;
         if (window.currentTab === 'live') pageTitle = "세종행복교회 실시간 예배";
-      } else if (window.currentTab === 'live' && channelId) {
-        embedUrlToOpen = `https://www.youtube.com/embed/live_stream?channel=${encodeURIComponent(channelId)}&autoplay=1&rel=0`;
+      } else if (window.currentTab === 'live' && targetUrl.startsWith("UC")) {
+        embedUrlToOpen = `https://www.youtube.com/embed/live_stream?channel=${encodeURIComponent(targetUrl)}&autoplay=1&rel=0`;
         pageTitle = "세종행복교회 실시간 예배";
       }
 
