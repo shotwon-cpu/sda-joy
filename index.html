@@ -47,6 +47,8 @@
     .verse-box { background-color: #1e1b4b; }
     .tab-active { background-color: #ef4444; color: white; border-color: #ef4444; }
     .tab-inactive { background-color: #f1f5f9; color: #334155; border-color: #cbd5e1; }
+    .tab-live-active { background-color: #dc2626; color: white; border-color: #991b1b; box-shadow: 0 0 12px rgba(220, 38, 38, 0.5); }
+    .tab-live-inactive { background-color: #fef2f2; color: #b91c1c; border-color: #fecaca; }
     
     .swipe-area { 
       touch-action: pan-y !important; 
@@ -54,14 +56,12 @@
       -webkit-user-select: none; 
     }
 
-    /* 기억절 및 본문 타이포그래피: 어절 단위 줄바꿈 & 미세 자간(-2%) */
     .typography-optimized {
       word-break: keep-all !important;
       overflow-wrap: break-word !important;
       letter-spacing: -0.02em !important;
     }
 
-    /* 단어 터치 인터랙션 */
     .dict-tap-word {
       cursor: pointer;
       display: inline-block;
@@ -77,7 +77,6 @@
       text-underline-offset: 3px;
     }
 
-    /* 성경 출처 터치 링크 */
     .bible-ref-link {
       cursor: pointer;
       text-decoration: underline;
@@ -98,7 +97,6 @@
     }
     @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
 
-    /* 퍼즐 단어 버튼 애니메이션 */
     .puzzle-word-btn {
       transition: all 0.15s ease;
       user-select: none;
@@ -109,7 +107,7 @@
     .puzzle-word-btn:active {
       transform: scale(0.95);
     }
-     /* 👇 찬미가 모달 및 악보 iframe 다크 모드 강제 반전 차단 */
+
     #hymnModal, #hymnModal iframe {
       color-scheme: light !important;
       forced-color-adjust: none !important;
@@ -117,7 +115,7 @@
       filter: none !important;
       background-color: #ffffff !important;
     }
-    /* 📱 초소형 구형 폰(화면폭 380px 이하) 자동 감지 및 글자 최적화 */
+
     @media (max-width: 380px) {
       .nav-header { padding-left: 6px !important; padding-right: 6px !important; }
       .nav-header h1 { font-size: 15px !important; }
@@ -127,7 +125,6 @@
       .action-btn-row button, .action-btn-row a { font-size: 15px !important; padding-top: 10px !important; padding-bottom: 10px !important; }
       .action-btn-row i { font-size: 16px !important; }
 
-      /* 👇 작은 폰에서 '1. 전체보기', '오늘 외웠어요' 글자 잘림 완전 차단 */
       #btnReciteToggle, #btnMaskStep {
         font-size: 13.5px !important;
         padding-left: 2px !important;
@@ -138,7 +135,7 @@
         margin-right: 2px !important;
       }
       #reciteText, #maskStepText {
-        letter-spacing: -0.04em !important; /* 미세 자간 축소로 글자 공간 완벽 확보 */
+        letter-spacing: -0.04em !important;
       }
     }
   </style>
@@ -179,12 +176,7 @@
 
   <!-- 상단 네비게이션 헤더 전체 -->
   <header class="nav-header text-white px-1.5 py-2.5 sm:px-5 sm:py-3.5 flex justify-between items-center shadow-lg gap-1.5 overflow-hidden shrink-0 w-full">
-    
-    <!-- 1. 좌측 타이틀 영역 -->
-    <!-- 💡 수정: 영역이 좁아져도 절대 줄바꿈 되지 않도록 방어(shrink-0) -->
     <div onclick="window.toggleChildMode()" class="flex flex-col justify-center shrink-0 pr-1 cursor-pointer select-none active:opacity-80 transition" title="터치하여 장년/어린이 모드 전환">
-      
-      <!-- 💡 수정: 글자 크기 원래대로(20px) 복구, 띄어쓰기는 붙여서 공간 확보 -->
       <h1 class="text-[20px] sm:text-3xl md:text-4xl font-black flex items-center tracking-tighter whitespace-nowrap">
         <i id="headerLogoIcon" class="fa-solid fa-book-bible mr-1.5 sm:mr-3 text-[18px] sm:text-2xl text-yellow-300"></i>
         <span id="headerTitleText">세종행복교회</span>
@@ -192,16 +184,10 @@
           <i class="fa-solid fa-user"></i> 장년
         </span>
       </h1>
-      
-      <!-- 💡 수정: 고은아빠 텍스트 원상 복구 -->
       <p id="headerSubText" class="text-[10px] sm:text-sm md:text-base text-indigo-200 mt-0.5 truncate pl-5 tracking-tighter">기억절 & 교과방송 by 고은아빠</p>
     </div>
     
-    <!-- 2. 우측 4개 버튼 영역 -->
-    <!-- 💡 수정: 버튼들이 차지하는 최대 가로폭을 살짝 제한하여 좌측 타이틀 공간을 보장 -->
     <div class="grid grid-cols-4 gap-1 w-full max-w-[210px] sm:max-w-none shrink">
-      
-      <!-- 💡 수정: 버튼 상하 여백(py-1.5)을 주어 세로로 길쭉하게 복구, 글자 크기(13px) 복구 -->
       <button onclick="window.requestProtectedAction('hymn', window.openHymnModal)" class="w-full bg-rose-600 hover:bg-rose-500 py-1.5 px-0.5 rounded-lg text-[13px] sm:text-lg font-black transition shadow-md flex flex-col justify-center items-center text-white active:scale-95">
         <i class="fa-solid fa-music mb-0.5 text-[14px] sm:text-xl"></i>
         <span class="whitespace-nowrap tracking-tighter">찬미가</span>
@@ -221,7 +207,6 @@
         <i class="fa-solid fa-list-ol mb-0.5 text-[14px] sm:text-xl"></i>
         <span class="whitespace-nowrap tracking-tighter">52기억절</span>
       </button>
-      
     </div>
   </header>
 
@@ -277,21 +262,18 @@
               
               <div class="pt-3 sm:pt-4 border-t border-indigo-900/60 pointer-events-auto relative z-20 space-y-2 sm:space-y-3">
                 
-                <!-- 1행: 오늘 외웠어요 | 1. 전체보기 | A+ A- (내부 여백 최소화 & 글씨 극대화) -->
+                <!-- 1행: 오늘 외웠어요 | 1. 전체보기 | A+ A- -->
                 <div class="flex items-center justify-between gap-1 sm:gap-2 w-full flex-nowrap">
-                  <!-- 오늘 외웠어요 -->
                   <button id="btnReciteToggle" onclick="window.recordDailyRecite(); event.stopPropagation();" class="flex-1 py-2.5 sm:py-3.5 px-0.5 sm:px-2 rounded-xl text-[16px] sm:text-xl md:text-2xl font-black transition shadow-md flex items-center justify-center bg-indigo-950/80 hover:bg-indigo-900 text-indigo-200 border border-indigo-700/50 active:scale-95 whitespace-nowrap min-w-0">
                     <i id="reciteIcon" class="fa-regular fa-circle-check mr-1 text-[17px] sm:text-2xl flex-shrink-0"></i>
                     <span id="reciteText" class="whitespace-nowrap font-black tracking-tight">외웠어요</span>
                   </button>
 
-                  <!-- 1. 전체보기 -->
                   <button id="btnMaskStep" onclick="window.cycleMaskStep(); event.stopPropagation();" class="flex-1 py-2.5 sm:py-3.5 px-0.5 sm:px-2 rounded-xl text-[16px] sm:text-xl md:text-2xl font-black transition shadow-md flex items-center justify-center bg-indigo-900/90 hover:bg-indigo-800 text-amber-300 border border-amber-400/40 active:scale-95 whitespace-nowrap min-w-0">
                     <i id="maskStepIcon" class="fa-regular fa-eye mr-1 text-[17px] sm:text-2xl text-amber-300 flex-shrink-0"></i>
                     <span id="maskStepText" class="whitespace-nowrap font-black tracking-tight">1. 전체보기</span>
                   </button>
                   
-                  <!-- A+ A- 글자조절 -->
                   <div class="flex items-center space-x-0.5 bg-indigo-950/80 p-0.5 rounded-xl border border-indigo-900/80 flex-shrink-0">
                     <button onclick="window.adjustMainVerseTextSize(2); event.stopPropagation();" class="bg-indigo-900/80 hover:bg-indigo-800 text-indigo-100 font-black px-2 sm:px-3.5 py-2 rounded-lg text-sm sm:text-lg md:text-xl shadow-sm transition active:scale-95">A +</button>
                     <button onclick="window.adjustMainVerseTextSize(-2); event.stopPropagation();" class="bg-indigo-900/80 hover:bg-indigo-800 text-indigo-100 font-black px-2 sm:px-3.5 py-2 rounded-lg text-sm sm:text-lg md:text-xl shadow-sm transition active:scale-95">A -</button>
@@ -320,31 +302,28 @@
         </div>
       </div>
 
-      <!-- 3분할 대형 버튼 바 (여백 최소화 & 글씨 최대화 극대화 버전) -->
+      <!-- 3분할 대형 버튼 바 -->
       <div class="flex gap-1.5 sm:gap-2.5 my-2.5 sm:my-3.5 items-stretch w-full overflow-hidden">
-        <!-- 1. 퍼즐 -->
         <button onclick="window.requestProtectedAction('puzzle', window.openPuzzleModal)" class="flex-1 min-w-0 flex items-center justify-center gap-1 sm:gap-1.5 py-3 sm:py-3.5 px-0.5 bg-amber-50 hover:bg-amber-100 text-amber-900 font-black rounded-2xl border border-amber-200 shadow-sm transition active:scale-95 text-[18px] sm:text-2xl">
           <i class="fa-solid fa-puzzle-piece text-lg sm:text-2xl text-amber-600 flex-shrink-0"></i>
           <span class="whitespace-nowrap tracking-tight font-black">퍼즐</span>
         </button>
 
-        <!-- 2. 교과토의 -->
         <a id="discussionBtn" onclick="window.requestProtectedAction('discussion', window.openDiscussionModal); return false;" href="#" class="flex-1 min-w-0 flex items-center justify-center gap-1 sm:gap-1.5 py-3 sm:py-3.5 px-0.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 font-black rounded-2xl border border-emerald-100 transition shadow-sm text-[18px] sm:text-2xl opacity-50 pointer-events-none cursor-pointer active:scale-95">
           <i class="fa-solid fa-comments text-lg sm:text-2xl flex-shrink-0"></i>
           <span id="discussionBtnText" class="whitespace-nowrap tracking-tight font-black">교과토의</span>
         </a>
 
-        <!-- 3. 교 과 -->
         <a id="pdfLessonBtn" onclick="window.requestProtectedAction('lesson_pdf', window.openPdfModal); return false;" href="#" class="flex-1 min-w-0 flex items-center justify-center gap-1 sm:gap-1.5 py-3 sm:py-3.5 px-0.5 bg-red-50 hover:bg-red-100 text-red-700 font-black rounded-2xl border border-red-100 transition shadow-sm text-[18px] sm:text-2xl opacity-50 pointer-events-none cursor-pointer active:scale-95">
           <i class="fa-solid fa-book-open-reader text-lg sm:text-2xl flex-shrink-0"></i>
           <span id="pdfBtnText" class="whitespace-nowrap tracking-tight font-black">교 과</span>
         </a>
       </div>
 
-      <!-- 유튜브 영상 섹션 -->
+      <!-- 유튜브 영상 및 실시간 예배 섹션 -->
       <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-3 sm:p-4 md:p-5">
         <div class="flex justify-between items-center mb-3 sm:mb-4 flex-wrap gap-2 px-1">
-          <h3 class="text-lg sm:text-xl md:text-2xl font-bold flex items-center text-slate-800">
+          <h3 id="videoSectionTitle" class="text-lg sm:text-xl md:text-2xl font-bold flex items-center text-slate-800">
             <i class="fa-brands fa-youtube text-red-500 mr-2 text-xl sm:text-2xl"></i> 이번 주 교과 해설 영상
           </h3>
           <button id="videoNewTabBtn" onclick="window.requestProtectedAction('video', window.openVideoNewTab)" class="text-xs sm:text-sm md:text-base bg-red-50 text-red-600 hover:bg-red-100 px-2.5 py-1.5 rounded-lg font-bold transition flex items-center border border-red-200 shadow-sm opacity-50 pointer-events-none">
@@ -352,7 +331,17 @@
           </button>
         </div>
         
-        <div class="flex space-x-1.5 sm:space-x-2 mb-3 sm:mb-4 overflow-x-auto pb-1 custom-scrollbar px-1">
+        <!-- 강사 탭 + 🔴 교회 실시간 방송 탭 -->
+        <div class="flex space-x-1.5 sm:space-x-2 mb-3 sm:mb-4 overflow-x-auto pb-1.5 custom-scrollbar px-1 items-center">
+          <!-- 🔴 교회 실시간 방송 버튼 (제일 눈에 띄게 배치) -->
+          <button onclick="changeVideoTab('live')" id="tab-live" class="tab-live-inactive border px-3 sm:px-4 py-2.5 sm:py-3 rounded-xl font-black text-[16px] sm:text-xl whitespace-nowrap transition shadow-sm active:scale-95 flex items-center gap-1.5">
+            <span class="relative flex h-3 w-3">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-3 w-3 bg-red-600"></span>
+            </span>
+            <span>실시간 방송</span>
+          </button>
+
           <button onclick="changeVideoTab('a')" id="tab-a" class="tab-active border px-3.5 sm:px-5 py-2.5 sm:py-3 rounded-xl font-black text-[18px] sm:text-2xl whitespace-nowrap transition shadow-sm active:scale-95">강사 A</button>
           <button onclick="changeVideoTab('b')" id="tab-b" class="tab-inactive border px-3.5 sm:px-5 py-2.5 sm:py-3 rounded-xl font-black text-[18px] sm:text-2xl whitespace-nowrap transition shadow-sm active:scale-95">강사 B</button>
           <button onclick="changeVideoTab('c')" id="tab-c" class="tab-inactive border px-3.5 sm:px-5 py-2.5 sm:py-3 rounded-xl font-black text-[18px] sm:text-2xl whitespace-nowrap transition shadow-sm active:scale-95">강사 C</button>
@@ -364,9 +353,9 @@
           </div>
 
           <div id="noVideoMsg" class="absolute inset-0 flex flex-col items-center justify-center text-slate-400 bg-slate-900 p-4 text-center z-10 hidden">
-            <i class="fa-brands fa-youtube text-4xl sm:text-5xl md:text-6xl text-slate-600 mb-2 sm:mb-3"></i>
-            <p class="text-sm sm:text-base md:text-lg font-bold text-slate-300">해당 강사의 교과 해설 영상 준비 중입니다.</p>
-            <p class="text-xs sm:text-sm text-slate-500 mt-1">다른 강사 탭을 선택해 영상을 확인해 보세요.</p>
+            <i id="noVideoIcon" class="fa-brands fa-youtube text-4xl sm:text-5xl md:text-6xl text-slate-600 mb-2 sm:mb-3"></i>
+            <p id="noVideoTitle" class="text-sm sm:text-base md:text-lg font-bold text-slate-300">해당 강사의 교과 해설 영상 준비 중입니다.</p>
+            <p id="noVideoSub" class="text-xs sm:text-sm text-slate-500 mt-1">다른 강사 탭을 선택해 영상을 확인해 보세요.</p>
           </div>
 
           <iframe id="videoPlayer" class="w-full h-full hidden transition-opacity duration-500 opacity-0" src="" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
@@ -502,7 +491,6 @@
           </button>
         </div>
       </div>
-      <!-- 👇 bg-white 유지 및 color-scheme 지정 -->
       <div class="flex-1 w-full bg-white relative" style="color-scheme: light; forced-color-adjust: none;">
         <iframe id="hymnIframe" class="w-full h-full border-0 bg-white" style="color-scheme: light; forced-color-adjust: none;" src=""></iframe>
       </div>
@@ -527,11 +515,9 @@
       </div>
       
       <div class="flex-1 w-full bg-slate-50 relative">
-        <!-- 로딩 스피너 -->
         <div id="devotionalLoader" class="absolute inset-0 flex items-center justify-center bg-slate-50 z-10">
           <i class="fa-solid fa-spinner fa-spin text-4xl text-sky-500"></i>
         </div>
-        <!-- 시조사 홈페이지 연결 iframe -->
         <iframe id="devotionalIframe" class="w-full h-full border-0 hidden" src="" onload="this.classList.remove('hidden'); document.getElementById('devotionalLoader').classList.add('hidden');"></iframe>
       </div>
     </div>
@@ -540,23 +526,17 @@
   <!-- 교과토의 모달 -->
   <div id="discussionModal" class="hidden fixed inset-0 bg-black bg-opacity-75 flex items-center justify-center z-[60] p-1 md:p-4">
     <div class="bg-white rounded-2xl w-full max-w-4xl h-[95vh] md:h-[85vh] flex flex-col overflow-hidden shadow-2xl animate-fade-in">
-      
-      <!-- 📱 가장 좁은 모바일 화면에서도 절대 깨지지 않는 무적의 상단 헤더 -->
       <div class="bg-slate-800 text-white px-3 py-3 flex justify-between items-center shrink-0 gap-1 sm:gap-2">
-        
-        <!-- 제목 글자가 너무 길면 자동으로 '토의 자료...'로 생략(truncate)되어 버튼 공간을 확보함 -->
         <h3 id="discussionModalTitle" class="font-bold text-[13px] sm:text-base md:text-lg flex items-center truncate flex-1 min-w-0">
           <i class="fa-solid fa-comments mr-1.5 shrink-0"></i>
           <span class="truncate">토의 자료</span>
         </h3>
         
-        <!-- 우측 버튼 그룹: 공간이 좁아도 절대 찌그러지지 않음 (shrink-0) -->
         <div class="flex items-center space-x-1 sm:space-x-2 md:space-x-3 shrink-0">
           <button id="pwaInstallBtn" class="hidden text-emerald-200 hover:text-white transition items-center text-xs md:text-sm bg-slate-700 hover:bg-slate-600 px-2 py-1.5 rounded">
             <i class="fa-solid fa-download md:mr-1"></i><span class="hidden md:inline">앱 설치</span>
           </button>
 
-          <!-- 글자 크기 조절 버튼 -->
           <div class="flex items-center bg-slate-700 rounded p-0.5 border border-slate-600">
             <button onclick="changeDiscussionFontSize(-1)" class="px-2 py-1 text-xs font-bold text-slate-300 hover:text-white hover:bg-slate-600 rounded transition" title="글자 작게">A-</button>
             <span class="w-[1px] h-3.5 bg-slate-600 mx-0.5"></span>
@@ -572,22 +552,15 @@
           </button>
         </div>
       </div>
-      <!-- 교과토의 모달 본문 영역 -->
-<div class="flex-1 w-full bg-slate-50 relative overflow-y-auto custom-scrollbar">
-  
-  <!-- 1. 기존 iframe (비상용으로 숨김 처리) -->
-  <iframe id="discussionIframe" class="w-full h-full border-0 hidden" src=""></iframe>
-  
-  <!-- 2. 새로 추가! 파이어베이스에서 받은 예쁜 글자가 띄워질 공간 -->
-  <div id="discussionTextContainer" class="p-5 md:p-8 text-[17px] md:text-[20px] leading-[1.8] text-slate-800 font-medium whitespace-pre-wrap typography-optimized hidden">
-  </div>
-  
-  <!-- 내용이 없을 때 안내 메시지 -->
-  <div id="noDiscussionMsg" class="absolute inset-0 flex flex-col items-center justify-center text-slate-400 bg-white hidden">
-    <i class="fa-regular fa-folder-open text-6xl mb-4 text-slate-300"></i>
-    <p class="text-lg">등록된 토의 자료가 없습니다.</p>
-  </div>
-</div>
+      
+      <div class="flex-1 w-full bg-slate-50 relative overflow-y-auto custom-scrollbar">
+        <iframe id="discussionIframe" class="w-full h-full border-0 hidden" src=""></iframe>
+        <div id="discussionTextContainer" class="p-5 md:p-8 text-[17px] md:text-[20px] leading-[1.8] text-slate-800 font-medium whitespace-pre-wrap typography-optimized hidden"></div>
+        <div id="noDiscussionMsg" class="absolute inset-0 flex flex-col items-center justify-center text-slate-400 bg-white hidden">
+          <i class="fa-regular fa-folder-open text-6xl mb-4 text-slate-300"></i>
+          <p class="text-lg">등록된 토의 자료가 없습니다.</p>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -621,7 +594,6 @@
       <div class="flex-1 w-full bg-slate-100 relative overflow-hidden">
         <div id="imageViewerContainer" class="w-full h-full overflow-y-auto p-2 sm:p-4 hidden space-y-3 custom-scrollbar"></div>
         
-        <!-- 교과 텍스트 영역 -->
         <div id="textViewerContainer" class="hidden w-full h-full bg-[#fdfbf7] p-4 md:p-8 overflow-y-auto relative custom-scrollbar">
           <div class="sticky top-0 right-0 flex justify-end space-x-2 mb-4 z-10">
             <button onclick="window.adjustTextSize(2)" class="bg-white/80 backdrop-blur border border-slate-300 text-slate-700 px-3 py-1.5 rounded-lg font-black shadow-sm hover:bg-slate-100">A +</button>
@@ -687,10 +659,8 @@
       onSnapshot 
     } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
     import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-    // 👇 새롭게 추가할 부분 (App Check 및 reCAPTCHA Enterprise 모듈)
     import { initializeAppCheck, ReCaptchaEnterpriseProvider } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app-check.js";
 
-    // 💡 김성진 목사님 교과토의 텍스트를 예쁜 HTML로 자동 변환하는 함수 (여백 충돌 해결 버젼)
     window.formatDiscussionText = function(rawText) {
       if (!rawText) return "";
       
@@ -702,7 +672,6 @@
         let t = line.trim();
         if (t === "") return; 
 
-        // 1. 대제목 (■) -> mt-8을 pt-10(위쪽 패딩 약 40px)으로 변경하여 강제로 한 줄 이상의 빈 공간을 확보합니다.
         if (t.startsWith('■')) {
           if (inList) { html += '</div>'; inList = false; }
           let title = t.substring(1).trim();
@@ -711,7 +680,6 @@
                      <span>${title}</span>
                    </h3>`;
         }
-        // 2. 토의 질문
         else if (t.startsWith('토의 질문:')) {
           if (inList) { html += '</div>'; inList = false; }
           let q = t.replace('토의 질문:', '').trim().replace(/\s+/g, ' '); 
@@ -720,7 +688,6 @@
                      <span class="font-bold text-amber-950 text-base md:text-lg break-keep">${q}</span>
                    </div>`;
         }
-        // 3. 진행 팁 (☞) 
         else if (t.startsWith('☞')) {
           if (inList) { html += '</div>'; inList = false; }
           html += `<p class="text-emerald-700 font-bold text-sm md:text-base ml-2 md:ml-3 mb-3 flex items-start">
@@ -728,7 +695,6 @@
                      <span class="break-keep">${t.substring(1).trim()}</span>
                    </p>`;
         }
-        // 4. 핵심 대답 (@)
         else if (t.startsWith('@')) {
           if (!inList) { 
             html += '<div class="space-y-2 bg-white p-4 rounded-2xl border border-slate-200 shadow-sm mx-1 my-3 ml-1 md:ml-2">'; 
@@ -739,7 +705,6 @@
                      <span class="flex-1 break-keep">${t.substring(1).trim()}</span>
                    </div>`;
         }
-        // 5. 기타 주석 (♥, ※) 
         else if (t.startsWith('♥') || t.startsWith('※')) {
           if (inList) { html += '</div>'; inList = false; }
           let icon = t.startsWith('♥') ? 'fa-heart text-rose-400' : 'fa-circle-info text-slate-400';
@@ -748,7 +713,6 @@
                      <span class="break-keep">${t.substring(1).trim()}</span>
                    </div>`;
         }
-        // 6. 맨 위 메인 제목 및 일반 텍스트
         else {
           if (t.includes('교과토의 인도하기')) {
              if (inList) { html += '</div>'; inList = false; }
@@ -773,25 +737,20 @@
       return html;
     };
 
-    // 💡 교과토의 본문 글자 크기 조절 시스템
-    let currentDiscussionFontSize = 18; // 기본 시작 크기 (px)
+    let currentDiscussionFontSize = 18;
 
     window.changeDiscussionFontSize = function(direction) {
       const textContainer = document.getElementById('discussionTextContainer');
       if (!textContainer) return;
 
-      // 방향에 따라 크기 조절 (최소 14px ~ 최대 28px 제한)
       currentDiscussionFontSize += (direction * 2);
       if (currentDiscussionFontSize < 14) currentDiscussionFontSize = 14;
       if (currentDiscussionFontSize > 28) currentDiscussionFontSize = 28;
 
-      // 본문 안의 모든 단락(<p>)과 질문 박스 등의 폰트 크기를 실시간으로 변경
       textContainer.style.fontSize = currentDiscussionFontSize + 'px';
       
-      // 제목이나 본문 내부 요소들도 비율에 맞게 크기가 살짝 조절되도록 클래스 관리
       const paragraphs = textContainer.querySelectorAll('p, span');
       paragraphs.forEach(p => {
-        // 단락별로 어울리는 글자 크기 적용
         if (p.classList.contains('text-base') || p.classList.contains('text-lg')) {
           p.style.fontSize = currentDiscussionFontSize + 'px';
         }
@@ -809,9 +768,7 @@
 
     const app = initializeApp(firebaseConfig);
 
-    // 👇 파이어베이스 DB를 켜기 전에 App Check 먼저 세팅!
     const appCheck = initializeAppCheck(app, {
-      // ⚠️ 주의: 아래 키 값을 리더님의 실제 reCAPTCHA Enterprise 키(6Lcte...)로 꼭 변경해 주세요!
       provider: new ReCaptchaEnterpriseProvider('6Lenfr4tAAAAAAxNYAuivU2b9fSrqvi7R7F4h2VV'),
       isTokenAutoRefreshEnabled: true
     });
@@ -831,6 +788,16 @@
     window.currentPdfUrl = ""; 
     window.currentModalMode = 'pdf';
     window.currentUser = null;
+
+    // 🔴 [추가] 교회 실시간 방송 원격 설정 상태
+    // 구글 시트나 Firestore app_config/features 문서의 live_stream 필드로 제어 가능!
+    window.liveStreamConfig = {
+      youtube_url: "",      // 개별 라이브 영상 URL (예: https://www.youtube.com/watch?v=xxxx)
+      channel_id: "",       // 유튜브 채널 고유 ID (UC... 로 시작. 있으면 라이브 자동 임베드 가능!)
+      is_live: false,       // 현재 방송 중 여부 (true일 때 안내 문구 변경)
+      notice_title: "세종행복교회 실시간 예배 안내",
+      notice_sub: "안식일학교 및 예배 시간에 방송이 시작됩니다."
+    };
 
     // 🧒 어린이/장년 모드 상태 및 토글 함수
     window.isChildMode = false;
@@ -873,7 +840,6 @@
     window.currentProphecyUrl = "https://www.adventist.or.kr/channel/bbs/content.php?co_id=egw_writings";
     window.currentBibleViewMode = "bible";
 
-    // 🔒 개별 기능별 원격 잠금 설정 맵 (기본값)
     window.featureSecurityConfig = {
       hymn: { is_locked: false, passcode: "7777", message: "찬미가 점검 중입니다.", name: "찬미가" },
       discussion: { is_locked: false, passcode: "7777", message: "교과토의 자료 준비 중입니다.", name: "교과토의" },
@@ -883,12 +849,10 @@
       bible: { is_locked: false, passcode: "7777", message: "성경 본문 점검 중입니다.", name: "성경보기" }
     };
 
-    // 로컬 잠금 해제 상태 토큰 맵
     window.featureUnlockedTokens = JSON.parse(localStorage.getItem('feature_unlocked_tokens') || '{}');
     window.pendingProtectedAction = null;
     window.pendingFeatureKey = null;
 
-    // 🧩 퍼즐 게임 상태 변수
     window.puzzleTargetBlocks = [];
     window.puzzlePoolBlocks = [];
     window.puzzleSelectedBlocks = [];
@@ -952,15 +916,11 @@
       deferredPrompt = null;
     });
 
-    // 🔒 =========================================================
-    // 개별 버튼 권한 검사 & 자물쇠 팝업 제어
-    // =========================================================
     window.requestProtectedAction = function(featureKey, actionCallback) {
       const config = window.featureSecurityConfig[featureKey] || { is_locked: false };
       const isUnlocked = window.featureUnlockedTokens[featureKey] === true;
 
       if (config.is_locked && !isUnlocked) {
-        // 잠겨있는 경우 팝업 모달 표시
         window.pendingFeatureKey = featureKey;
         window.pendingProtectedAction = actionCallback;
 
@@ -976,7 +936,6 @@
         if (errEl) errEl.classList.add('hidden');
         if (modal) modal.classList.remove('hidden');
       } else {
-        // 잠겨있지 않거나 이미 암호를 통과한 경우 바로 실행
         if (typeof actionCallback === 'function') {
           actionCallback();
         }
@@ -1026,12 +985,22 @@
         console.log("Auth skipped (Offline mode):", authErr);
       }
 
-      // 🔒 Firestore에서 구글시트 [설정] 탭의 원격 개별 잠금 정보 동기화
+      // 🔒 Firestore에서 구글시트 [설정] 탭의 원격 개별 잠금 및 실시간 방송 정보 동기화
       const configDocRef = doc(db, 'app_config', 'features');
       onSnapshot(configDocRef, (docSnap) => {
         if (docSnap.exists()) {
           const remoteData = docSnap.data();
+          
+          // 🔴 실시간 방송 설정이 있으면 반영
+          if (remoteData.live_stream) {
+            window.liveStreamConfig = { ...window.liveStreamConfig, ...remoteData.live_stream };
+            if (window.currentTab === 'live') {
+              window.updateVideoPlayer();
+            }
+          }
+
           Object.keys(remoteData).forEach(k => {
+            if (k === 'live_stream') return;
             if (window.featureSecurityConfig[k]) {
               window.featureSecurityConfig[k] = { ...window.featureSecurityConfig[k], ...remoteData[k] };
             } else {
@@ -1074,7 +1043,6 @@
       });
     };
 
-    // 💡 [여기서부터 추가] 화면 복귀 시 자동 주차 갱신 ==================
     window.handleAppResume = function() {
       if (window.sheetData && window.sheetData.length > 0) {
         const prevIndex = window.currentIndex;
@@ -1083,7 +1051,6 @@
         if (prevIndex !== window.currentIndex) {
           window.currentMaskStep = 1;
           window.updateUI();
-          console.log("📅 새 주간 감지: 과수 자동 갱신 완료");
         }
       }
     };
@@ -1101,9 +1068,7 @@
     window.addEventListener("focus", () => {
       window.handleAppResume();
     });
-    // ================================================================
     
-    // 💡 5단계 순환 가림 (안전 루프 및 오류 방어 적용)
     window.cycleMaskStep = function() {
       let nextStep = Number(window.currentMaskStep || 1) + 1;
       if (nextStep > 5 || isNaN(nextStep)) {
@@ -1137,7 +1102,6 @@
       const data = window.sheetData[window.currentIndex];
       if (!data) return;
 
-      // 1~5 범위를 벗어난 경우 무조건 1단계로 안전 초기화
       let step = Number(window.currentMaskStep) || 1;
       if (step < 1 || step > 5) {
         step = 1;
@@ -1149,7 +1113,6 @@
       const verseKoElem = document.getElementById('displayVerseKo');
       const verseEnElem = document.getElementById('displayVerseEn');
 
-      // 🧒 어린이/장년 모드에 따른 기억절 선택
       const targetVerseKo = window.isChildMode ? (data.verse_ko_child || "어린이 기억절 준비 중입니다.") : (data.verse_ko || "");
       const targetVerseEn = window.isChildMode ? (data.verse_en_child || "") : (data.verse_en || "");
 
@@ -1219,25 +1182,19 @@
         maskedEn = "••••••••••••••••••••••••••••••••••••••••";
       }
 
-      // 💡 한글 텍스트 렌더링
       if (verseKoElem) verseKoElem.innerText = maskedKo ? `"${maskedKo}"` : "";
 
-      // 💡 [핵심 해결] 영어 텍스트 렌더링: 1단계(전체보기)일 때는 단어 터치 사전 링크(formatInteractiveEnglishVerse)를 입혀 innerHTML로 주입!
       if (verseEnElem) {
         if (!maskedEn) {
           verseEnElem.innerHTML = "";
         } else if (step === 1) {
           verseEnElem.innerHTML = `"${window.formatInteractiveEnglishVerse(originalEn)}"`;
         } else {
-          // 가림 모드(2~5단계)일 때는 일반 텍스트로 표시
           verseEnElem.innerText = `"${maskedEn}"`;
         }
       }
     };
 
-    // 🧩 =========================================================
-    // 단어 배열 퍼즐 게임 로직
-    // =========================================================
     window.getCurrentWeekKey = function() {
       const data = window.sheetData[window.currentIndex];
       return String(data?.week || (window.currentIndex + 1));
@@ -1280,7 +1237,6 @@
       const targetVerse = window.isChildMode ? (data.verse_ko_child || data.verse_ko || "") : (data.verse_ko || "");
       const targetBible = window.isChildMode ? (data.bible_ko_child || data.bible_ko || "") : (data.bible_ko || "");
       
-      // 💡 [수정 1] 성경 출처를 기억절 텍스트 맨 뒤에 한 덩어리로 이어 붙이기
       const targetBibleStr = targetBible ? `(${targetBible.replace(/[\(\)]/g, '')})` : "";
       const rawText = (targetVerse.trim() + " " + targetBibleStr).trim();
       
@@ -1290,7 +1246,6 @@
       window.puzzleProgressMap[weekKey] = round;
       localStorage.setItem('puzzle_progress_map', JSON.stringify(window.puzzleProgressMap));
 
-      // 💡 [수정 2] 상단에 정답(성경절)을 대놓고 보여주는 대신 미션 문구로 변경
       const bibleRefEl = document.getElementById('puzzleBibleRef');
       if (bibleRefEl) bibleRefEl.innerText = '📖 출처까지 완벽하게 맞춰보세요!';
 
@@ -1302,7 +1257,6 @@
         chunks.push(words.slice(i, i + chunkSize).join(' '));
       }
 
-      // 💡 [수정 3] targetBlocks도 객체 배열로 만들어서 checkPuzzleComplete 로직과 통일
       window.puzzleTargetBlocks = chunks.map((text, index) => ({
         id: `tb_${index}`,
         text: text
@@ -1402,7 +1356,6 @@
           feedback.innerHTML = `
             <div class="space-y-2">
               <p class="text-lg sm:text-xl">🏆 <strong>3단계 완주 대성공!</strong></p>
-              <!-- 👇 "오늘의 암송 실천이..."를 "해당 주차 암송이..."로 변경 -->
               <p class="text-xs sm:text-sm text-amber-800">기억절 암송이 완벽하게 인증되었습니다! 🔥</p>
               <div class="flex justify-center gap-2 mt-3">
                 <button onclick="window.initPuzzleRound(1); event.stopPropagation();" class="px-3 sm:px-4 py-2 bg-slate-800 hover:bg-slate-700 text-white font-black rounded-xl text-sm sm:text-base shadow active:scale-95">
@@ -1414,9 +1367,9 @@
               </div>
             </div>
           `;
-          feedback.onclick = null; // 버튼 클릭을 유도하기 위해 전체 박스 클릭 작동 해제
+          feedback.onclick = null;
 
-          window.recordDailyRecite(true); // 👈 여기서 true를 보내서 무조건 완료 처리함
+          window.recordDailyRecite(true);
         }
       } else {
         feedback.className = "text-center p-3 rounded-2xl text-sm sm:text-base font-black bg-rose-100 text-rose-800 border-2 border-rose-300 block";
@@ -1649,20 +1602,15 @@
 
       const weekKey = String(data.week || (window.currentIndex + 1));
 
-      // 퍼즐 완주로 넘어온 경우 무조건 완료(true) 처리, 직접 버튼을 누른 경우 체크/해제 토글
       if (isFromPuzzle) {
         window.recitedWeeks[weekKey] = true;
       } else {
         window.recitedWeeks[weekKey] = !window.recitedWeeks[weekKey]; 
       }
       
-      // 로컬(스마트폰)에 저장
       localStorage.setItem('recited_weeks', JSON.stringify(window.recitedWeeks));
-
-      // 💡 현재 보고 있는 과의 암송 상태로 즉시 버튼 모양 업데이트
       window.updateDailyReciteButtonUI(window.recitedWeeks[weekKey]);
 
-      // 파이어베이스 클라우드 동기화 (streak_data 전송 부분 삭제)
       if (window.currentUser) {
         try {
           const userDocRef = doc(db, 'user_records', window.currentUser.uid);
@@ -1693,7 +1641,6 @@
       }
     };
 
-    
     window.loadUserReciteDataFromCloud = async function() {
       if (!window.currentUser) return;
       try {
@@ -1707,7 +1654,6 @@
             localStorage.setItem('recited_weeks', JSON.stringify(window.recitedWeeks));
           }
           
-          // 데이터 불러온 후 현재 화면의 버튼 상태 갱신
           if (window.sheetData && window.sheetData.length > 0) {
             const data = window.sheetData[window.currentIndex];
             const weekKey = String(data.week || (window.currentIndex + 1));
@@ -1731,16 +1677,14 @@
 
     window.autoSelectCurrentWeek = function() {
       const today = new Date();
-      today.setHours(0, 0, 0, 0); // 오늘 00:00 기준
+      today.setHours(0, 0, 0, 0);
 
       let targetIndex = -1;
 
-      // 1. 오늘 이후(당일 포함)에 오는 가장 첫 번째 안식일(토요일) 과수 찾기
       for (let i = 0; i < window.sheetData.length; i++) {
         const d = window.getValidDate(window.sheetData[i].date);
         if (d) {
           d.setHours(0, 0, 0, 0);
-          // 토요일(안식일) 당일까지는 해당 과, 토요일 밤 12시가 지나 일요일이 되면 다음 과 선택
           if (d >= today) {
             targetIndex = i;
             break;
@@ -1748,7 +1692,6 @@
         }
       }
 
-      // 2. 52주차가 모두 지난 연말인 경우 마지막 주차 선택
       if (targetIndex === -1 && window.sheetData.length > 0) {
         targetIndex = window.sheetData.length - 1;
       }
@@ -1761,7 +1704,6 @@
       window.updateUI();
     };
 
-    // 💡 1. 폰에 저장된 글자 크기 설정값을 불러오기 (없으면 0)
     window.mainVerseFontDelta = parseInt(localStorage.getItem('savedVerseFontSize')) || 0;
 
     window.adjustMainVerseTextSize = function(delta) {
@@ -1769,9 +1711,7 @@
       if (window.mainVerseFontDelta < -6) window.mainVerseFontDelta = -6;
       if (window.mainVerseFontDelta > 16) window.mainVerseFontDelta = 16;
       
-      // 💡 2. 변경된 글자 크기를 폰에 영구 저장하기
       localStorage.setItem('savedVerseFontSize', window.mainVerseFontDelta);
-      
       window.applyMainVerseFontSize();
     };
 
@@ -1798,7 +1738,6 @@
       if (window.sheetData.length === 0) return;
       const data = window.sheetData[window.currentIndex];
       
-      // 🧒 어린이 모드일 때 제목/성경절도 독립 처리 (장년 데이터로 넘어가지 않음)
       const titleKo = window.isChildMode ? (data.title_ko_child || "어린이 교과") : (data.title_ko || '제목 없음');
       const titleEn = window.isChildMode ? (data.title_en_child || '') : (data.title_en || '');
       
@@ -1818,7 +1757,6 @@
       window.applyVerseMasking();
       window.applyMainVerseFontSize();
 
-      // 💡 오늘 날짜(streak)가 아닌, '현재 보고 있는 주차(week)'의 암송 여부를 불러와서 버튼에 표시
       const weekKey = String(data.week || (window.currentIndex + 1));
       window.updateDailyReciteButtonUI(!!window.recitedWeeks[weekKey]);
 
@@ -1899,45 +1837,111 @@
     };
 
     window.extractYouTubeId = function(url) {
-  if (!url) return null;
-  
-  // 1. 주소 맨 앞, 맨 뒤에 실수로 들어간 공백(띄어쓰기) 제거
-  let cleanUrl = url.trim(); 
-  
-  const match = cleanUrl.match(/^.*(youtu.be\/|v\/|u\/\w\/|embed\/|watch\?v=|&v=)([^#&?]*).*/);
-  
-  if (match && match[2]) {
-    // 2. 정규식으로 뽑아낸 ID에서도 불순물(공백)을 한 번 더 닦아냅니다.
-    let videoId = match[2].trim();
-    
-    // 3. 유튜브 아이디는 무조건 11글자이므로, 혹시 더 길게 딸려왔다면 앞에서부터 딱 11글자만 잘라냅니다.
-    videoId = videoId.substring(0, 11); 
-    
-    if (videoId.length === 11) {
-      return videoId;
-    }
-  }
-  return null;
-};
+      if (!url) return null;
+      let cleanUrl = url.trim(); 
+      const match = cleanUrl.match(/^.*(youtu.be\/|v\/|u\/\w\/|embed\/|watch\?v=|&v=)([^#&?]*).*/);
+      if (match && match[2]) {
+        let videoId = match[2].trim().substring(0, 11); 
+        if (videoId.length === 11) return videoId;
+      }
+      return null;
+    };
 
+    // 🔴 [수정] 강사 탭 및 실시간 방송 탭 전환 제어
     window.changeVideoTab = function(tabName) {
       if(window.currentTab === tabName) return; 
       window.currentTab = tabName;
+
+      // 실시간 방송 탭 스타일
+      const liveBtn = document.getElementById('tab-live');
+      if (liveBtn) {
+        liveBtn.className = (tabName === 'live')
+          ? "tab-live-active border px-3 sm:px-4 py-2.5 sm:py-3 rounded-xl font-black text-[16px] sm:text-xl whitespace-nowrap transition shadow-sm active:scale-95 flex items-center gap-1.5"
+          : "tab-live-inactive border px-3 sm:px-4 py-2.5 sm:py-3 rounded-xl font-black text-[16px] sm:text-xl whitespace-nowrap transition shadow-sm active:scale-95 flex items-center gap-1.5";
+      }
+
+      // 강사 탭 스타일
       ['a', 'b', 'c'].forEach(t => {
         document.getElementById(`tab-${t}`).className = (t === tabName) 
           ? "tab-active border px-3.5 sm:px-5 py-2.5 sm:py-3 rounded-xl font-black text-[18px] sm:text-2xl whitespace-nowrap transition shadow-sm active:scale-95" 
           : "tab-inactive border px-3.5 sm:px-5 py-2.5 sm:py-3 rounded-xl font-black text-[18px] sm:text-2xl whitespace-nowrap transition shadow-sm active:scale-95";
       });
+
+      // 섹션 제목 변경
+      const secTitle = document.getElementById('videoSectionTitle');
+      if (secTitle) {
+        if (tabName === 'live') {
+          secTitle.innerHTML = `<i class="fa-solid fa-tower-broadcast text-red-600 animate-pulse mr-2 text-xl sm:text-2xl"></i> 세종행복교회 실시간 방송`;
+        } else {
+          secTitle.innerHTML = `<i class="fa-brands fa-youtube text-red-500 mr-2 text-xl sm:text-2xl"></i> 이번 주 교과 해설 영상`;
+        }
+      }
+
       window.updateVideoPlayer();
     };
 
+    // 🔴 [수정] 유튜브 강사 영상 & 교회 실시간 방송 플레이어 통합 업데이트
     window.updateVideoPlayer = function() {
       const data = window.sheetData[window.currentIndex];
       const player = document.getElementById('videoPlayer');
       const loader = document.getElementById('videoLoader');
       const noVideoMsg = document.getElementById('noVideoMsg');
+      const noVideoIcon = document.getElementById('noVideoIcon');
+      const noVideoTitle = document.getElementById('noVideoTitle');
+      const noVideoSub = document.getElementById('noVideoSub');
       const newTabBtn = document.getElementById('videoNewTabBtn');
 
+      let embedSrc = "";
+
+      // 1. 🔴 교회 실시간 방송 탭 선택 시
+      if (window.currentTab === 'live') {
+        const liveUrl = (data && data.youtube_live && data.youtube_live.trim() !== '') 
+                        ? data.youtube_live.trim() 
+                        : (window.liveStreamConfig.youtube_url || "").trim();
+        const channelId = (window.liveStreamConfig.channel_id || "").trim();
+        const videoId = window.extractYouTubeId(liveUrl);
+
+        if (videoId) {
+          embedSrc = `https://www.youtube.com/embed/${videoId}?autoplay=1&rel=0`;
+        } else if (channelId) {
+          // 채널 ID가 설정되어 있으면 해당 채널의 현재 진행 중인 라이브를 자동으로 가져옴!
+          embedSrc = `https://www.youtube.com/embed/live_stream?channel=${encodeURIComponent(channelId)}&autoplay=1&rel=0`;
+        }
+
+        if (embedSrc) {
+          if (newTabBtn) newTabBtn.classList.remove('opacity-50', 'pointer-events-none');
+          if (noVideoMsg) noVideoMsg.classList.add('hidden');
+          
+          player.classList.remove('opacity-100');
+          player.classList.add('opacity-0');
+          loader.classList.remove('hidden');
+          
+          setTimeout(() => {
+            player.src = embedSrc;
+            player.classList.remove('hidden');
+            
+            player.onload = () => {
+              loader.classList.add('hidden');
+              player.classList.remove('opacity-0');
+              player.classList.add('opacity-100');
+            };
+          }, 200);
+        } else {
+          // 아직 라이브 URL이나 채널 ID가 설정되지 않았을 때 안내 화면
+          if (newTabBtn) newTabBtn.classList.add('opacity-50', 'pointer-events-none');
+          player.src = "";
+          player.classList.add('hidden');
+          loader.classList.add('hidden');
+          
+          if (noVideoIcon) noVideoIcon.className = "fa-solid fa-tower-broadcast text-4xl sm:text-5xl text-red-500/70 mb-3 animate-pulse";
+          if (noVideoTitle) noVideoTitle.innerText = window.liveStreamConfig.notice_title || "세종행복교회 실시간 예배 안내";
+          if (noVideoSub) noVideoSub.innerText = window.liveStreamConfig.notice_sub || "방송실 OBS 송출이 시작되면 이곳에서 실시간으로 시청하실 수 있습니다.";
+          if (noVideoMsg) noVideoMsg.classList.remove('hidden');
+        }
+        return;
+      }
+
+      // 2. 일반 강사 A, B, C 녹화 영상 탭 선택 시
       let targetUrl = (window.currentTab === 'a') ? data.youtube_a : (window.currentTab === 'b') ? data.youtube_b : data.youtube_c;
       const videoId = window.extractYouTubeId(targetUrl);
       
@@ -1966,6 +1970,10 @@
         player.classList.remove('opacity-100');
         player.classList.add('opacity-0');
         loader.classList.add('hidden');
+
+        if (noVideoIcon) noVideoIcon.className = "fa-brands fa-youtube text-4xl sm:text-5xl md:text-6xl text-slate-600 mb-2 sm:mb-3";
+        if (noVideoTitle) noVideoTitle.innerText = "해당 강사의 교과 해설 영상 준비 중입니다.";
+        if (noVideoSub) noVideoSub.innerText = "다른 강사 탭을 선택해 영상을 확인해 보세요.";
         if (noVideoMsg) noVideoMsg.classList.remove('hidden');
       }
     };
@@ -1981,15 +1989,12 @@
       document.getElementById('hymnIframe').src = "";
     };
 
-    // 🕊️ 기도력 모달 열기 (오늘 날짜 자동 계산 & 어린이/장년 모드 연동)
     window.openDevotionalModal = function() {
-      const todayStr = window.getTodayLocalDateString(); // 접속한 기기의 오늘 날짜 (YYYY-MM-DD)
-      
-      // 장년 모드면 장년 기도력, 어린이 모드면 어린이 기도력 URL 적용 (시조사 기준 ID)
+      const todayStr = window.getTodayLocalDateString();
       const co_id = window.isChildMode ? "daily_devotional_01" : "daily_devotional"; 
       
       const targetUrl = `https://www.adventist.or.kr/channel/bbs/content.php?co_id=${co_id}&date=${todayStr}`;
-      window.currentDevotionalUrl = targetUrl; // 새창 열기를 위해 저장
+      window.currentDevotionalUrl = targetUrl;
       
       const titleElem = document.getElementById('devotionalModalTitle');
       if (titleElem) {
@@ -1999,7 +2004,6 @@
       const iframe = document.getElementById('devotionalIframe');
       const loader = document.getElementById('devotionalLoader');
       
-      // 창 열 때 로딩 애니메이션 켜기
       iframe.classList.add('hidden');
       loader.classList.remove('hidden');
       iframe.src = targetUrl;
@@ -2021,44 +2025,34 @@
     window.openDiscussionModal = function() {
       const data = window.sheetData[window.currentIndex];
       const iframe = document.getElementById('discussionIframe');
-      // 👇 새로 추가된 텍스트 컨테이너 변수
       const textContainer = document.getElementById('discussionTextContainer'); 
       const noMsg = document.getElementById('noDiscussionMsg');
       const titleElem = document.getElementById('discussionModalTitle');
 
-      // 모달 제목 설정 (기존과 동일)
       if (titleElem && data && data.quarter) {
         titleElem.innerHTML = `<i class="fa-solid fa-comments mr-2"></i>${data.quarter} 토의 자료`;
       } else if (titleElem) {
         titleElem.innerHTML = `<i class="fa-solid fa-comments mr-2"></i>이번 주 교과토의 자료`;
       }
 
-      // 👇 1. 일단 모든 화면(iframe, 텍스트, 안내메시지)을 숨기고 초기화합니다.
       iframe.classList.add('hidden');
       textContainer.classList.add('hidden');
       noMsg.classList.add('hidden');
       iframe.src = "";
 
-      // 👇 2. 데이터 유무에 따라 하나만 골라서 보여줍니다!
-      
-      // [1순위] 본문 텍스트가 있으면 ➔ 예쁘게 포장해서 텍스트 화면 띄우기 (오프라인 완벽 지원)
       if (data && data.discussion_text && data.discussion_text.trim() !== '') {
         textContainer.innerHTML = window.formatDiscussionText(data.discussion_text.trim()); 
         textContainer.classList.remove('hidden');
-        // 👇 모달을 열 때 사용자가 설정했던 글자 크기 유지 적용
         textContainer.style.fontSize = currentDiscussionFontSize + 'px';
       } 
-      // [2순위] 텍스트는 아직 없고 링크만 있으면 ➔ 기존처럼 iframe 창 띄우기 (인터넷 필요)
       else if (data && data.discussion_link && data.discussion_link.trim() !== '') {
         iframe.src = data.discussion_link.trim();
         iframe.classList.remove('hidden');
       } 
-      // [3순위] 둘 다 없으면 ➔ "등록된 자료가 없습니다" 메시지 띄우기
       else {
         noMsg.classList.remove('hidden');
       }
 
-      // 모달창 짠! 열기
       document.getElementById('discussionModal').classList.remove('hidden');
     };
 
@@ -2286,32 +2280,55 @@
       }
     };
 
+    // 🔴 [수정] 새창/앱 열기 버튼 (실시간 방송 탭일 때도 완벽 대응)
     window.openVideoNewTab = function() {
       const data = window.sheetData[window.currentIndex];
-      let targetUrl = (window.currentTab === 'a') ? data.youtube_a : (window.currentTab === 'b') ? data.youtube_b : data.youtube_c;
-      const videoId = window.extractYouTubeId(targetUrl);
-      
-      if (videoId) {
-        // 1. 브라우저에 '빈 새 창'을 엽니다. (유튜브 주소가 아니므로 앱으로 납치되지 않음!)
-        const newWindow = window.open('', '_blank');
+      let targetUrl = "";
+
+      if (window.currentTab === 'live') {
+        targetUrl = (data && data.youtube_live && data.youtube_live.trim() !== '') 
+                    ? data.youtube_live.trim() 
+                    : (window.liveStreamConfig.youtube_url || "").trim();
+        const channelId = (window.liveStreamConfig.channel_id || "").trim();
         
+        if (!targetUrl && channelId) {
+          targetUrl = `https://www.youtube.com/channel/${channelId}/live`;
+        }
+      } else {
+        targetUrl = (window.currentTab === 'a') ? data.youtube_a : (window.currentTab === 'b') ? data.youtube_b : data.youtube_c;
+      }
+
+      const videoId = window.extractYouTubeId(targetUrl);
+      const channelId = (window.liveStreamConfig.channel_id || "").trim();
+      
+      let embedUrlToOpen = "";
+      let pageTitle = "교과해설 영상";
+
+      if (videoId) {
+        embedUrlToOpen = `https://www.youtube.com/embed/${videoId}?autoplay=1&rel=0`;
+        if (window.currentTab === 'live') pageTitle = "세종행복교회 실시간 예배";
+      } else if (window.currentTab === 'live' && channelId) {
+        embedUrlToOpen = `https://www.youtube.com/embed/live_stream?channel=${encodeURIComponent(channelId)}&autoplay=1&rel=0`;
+        pageTitle = "세종행복교회 실시간 예배";
+      }
+
+      if (embedUrlToOpen) {
+        const newWindow = window.open('', '_blank');
         if (newWindow) {
-          // 2. 열린 빈 창(브라우저 탭) 안에 유튜브 영상을 꽉 채우는 HTML 코드를 직접 쏴줍니다.
           newWindow.document.write(`
             <!DOCTYPE html>
             <html lang="ko">
             <head>
               <meta charset="UTF-8">
               <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-              <title>교과해설 영상</title>
+              <title>${pageTitle}</title>
               <style>
-                /* 여백 없이 검은 배경에 영상만 꽉 차게 설정 */
                 body { margin: 0; padding: 0; background-color: #000; height: 100vh; display: flex; justify-content: center; align-items: center; overflow: hidden; }
                 iframe { width: 100vw; height: 100vh; border: none; }
               </style>
             </head>
             <body>
-              <iframe src="https://www.youtube.com/embed/${videoId}?autoplay=1&rel=0" allow="autoplay; fullscreen" allowfullscreen></iframe>
+              <iframe src="${embedUrlToOpen}" allow="autoplay; fullscreen" allowfullscreen></iframe>
             </body>
             </html>
           `);
@@ -2320,7 +2337,7 @@
           alert("팝업 차단이 설정되어 있습니다. 브라우저 설정에서 팝업 차단을 해제해 주세요.");
         }
       } else {
-        alert("현재 선택된 강사의 영상 링크가 없습니다.");
+        alert(window.currentTab === 'live' ? "현재 진행 중인 실시간 방송 링크가 없습니다." : "현재 선택된 강사의 영상 링크가 없습니다.");
       }
     };
 
@@ -2328,7 +2345,6 @@
       const data = window.sheetData[window.currentIndex];
       if (!data) return;
 
-      // 🧒 어린이 모드 텍스트 추출
       const titleKo = window.isChildMode ? (data.title_ko_child || '') : (data.title_ko || '');
       const titleEn = window.isChildMode ? (data.title_en_child || '') : (data.title_en || '');
       const bibleKo = window.isChildMode ? (data.bible_ko_child || '') : (data.bible_ko || '');
@@ -2344,7 +2360,6 @@
       const data = window.sheetData[window.currentIndex];
       if (!data) return;
 
-      // 🧒 어린이 모드 텍스트 추출
       const titleKo = window.isChildMode ? (data.title_ko_child || '') : (data.title_ko || '');
       const titleEn = window.isChildMode ? (data.title_en_child || '') : (data.title_en || '');
       const bibleKo = window.isChildMode ? (data.bible_ko_child || '') : (data.bible_ko || '');
@@ -2365,7 +2380,6 @@
       const data = window.sheetData[window.currentIndex];
       if (!data) return;
 
-      // 🧒 어린이/장년 모드에 따른 텍스트 선택
       let textToSpeak = "";
       if (lang === 'en') {
         textToSpeak = window.isChildMode ? data.verse_en_child : data.verse_en;
@@ -2470,7 +2484,6 @@
           </span>
         ` : '';
         
-        // 🧒 모드에 따른 텍스트 선택 (어린이 모드 시 어린이 데이터 우선 참조)
         const itemTitleKo = window.isChildMode ? (item.title_ko_child || "어린이 교과") : (item.title_ko || '제목 없음');
         const itemTitleEn = window.isChildMode ? (item.title_en_child || '') : (item.title_en || '');
         const itemBibleKo = window.isChildMode ? (item.bible_ko_child || '') : (item.bible_ko || '');
