@@ -335,12 +335,12 @@
         <div class="flex space-x-1.5 sm:space-x-2 mb-3 sm:mb-4 overflow-x-auto pb-1.5 custom-scrollbar px-1 items-center">
           <!-- 🔴 교회 실시간 방송 버튼 (제일 눈에 띄게 배치) -->
           <button onclick="changeVideoTab('live')" id="tab-live" class="tab-live-inactive border px-3 sm:px-4 py-2.5 sm:py-3 rounded-xl font-black text-[16px] sm:text-xl whitespace-nowrap transition shadow-sm active:scale-95 flex items-center gap-1.5">
-            <span class="relative flex h-3 w-3">
-              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
-              <span class="relative inline-flex rounded-full h-3 w-3 bg-red-600"></span>
-            </span>
-            <span>실시간 방송</span>
-          </button>
+  <span class="relative flex h-3 w-3">
+    <span id="livePingDot" class="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
+    <span class="relative inline-flex rounded-full h-3 w-3 bg-red-600"></span>
+  </span>
+  <span>실시간 방송</span>
+</button>
 
           <button onclick="changeVideoTab('a')" id="tab-a" class="tab-active border px-3.5 sm:px-5 py-2.5 sm:py-3 rounded-xl font-black text-[18px] sm:text-2xl whitespace-nowrap transition shadow-sm active:scale-95">강사 A</button>
           <button onclick="changeVideoTab('b')" id="tab-b" class="tab-inactive border px-3.5 sm:px-5 py-2.5 sm:py-3 rounded-xl font-black text-[18px] sm:text-2xl whitespace-nowrap transition shadow-sm active:scale-95">강사 B</button>
@@ -976,6 +976,7 @@
     window.onload = async () => {
       window.setupSwipeEvents(); 
       window.setupModalBackdropClicks();
+      window.updateLiveStatusUI();
             
       try {
         const userCred = await signInAnonymously(auth);
@@ -994,6 +995,7 @@
           // 🔴 실시간 방송 설정이 있으면 반영
           if (remoteData.live_stream) {
             window.liveStreamConfig = { ...window.liveStreamConfig, ...remoteData.live_stream };
+            window.updateLiveStatusUI();
             if (window.currentTab === 'live') {
               window.updateVideoPlayer();
             }
@@ -1876,6 +1878,19 @@
       window.updateVideoPlayer();
     };
 
+    window.updateLiveStatusUI = function() {
+      const pingDot = document.getElementById('livePingDot');
+      if (!pingDot) return;
+
+      if (window.liveStreamConfig && window.liveStreamConfig.is_live) {
+        pingDot.classList.remove('hidden');
+        pingDot.classList.add('animate-ping');
+      } else {
+        pingDot.classList.remove('animate-ping');
+        pingDot.classList.add('hidden');
+      }
+    };
+
     // 🔴 [수정] 유튜브 강사 영상 & 교회 실시간 방송 플레이어 통합 업데이트
     window.updateVideoPlayer = function() {
       const data = window.sheetData[window.currentIndex];
@@ -1889,6 +1904,7 @@
 
       let embedSrc = "";
 
+      // 1. 🔴 교회 실시간 방송 탭 선택 시
       if (window.currentTab === 'live') {
         const rawLiveSource =
           (data && data.youtube_live && data.youtube_live.trim()) ||
@@ -1904,6 +1920,7 @@
           embedSrc = `https://www.youtube.com/embed/live_stream?channel=${encodeURIComponent(rawLiveSource)}&autoplay=1&rel=0`;
         }
 
+        // 👇 여기에 넣어주세요!
         const isExternalWebUrl = /^https?:\/\//i.test(rawLiveSource) && !liveVideoId;
 
         if (embedSrc || isExternalWebUrl) {
@@ -1911,7 +1928,6 @@
         }
 
         if (embedSrc) {
-          if (newTabBtn) newTabBtn.classList.remove('opacity-50', 'pointer-events-none');
           if (noVideoMsg) noVideoMsg.classList.add('hidden');
           
           player.classList.remove('opacity-100');
@@ -1929,7 +1945,10 @@
             };
           }, 200);
         } else {
-          if (newTabBtn) newTabBtn.classList.add('opacity-50', 'pointer-events-none');
+          // embedSrc가 없더라도 일반 웹 주소(isExternalWebUrl)면 새창 버튼은 살려둔 상태가 됩니다.
+          if (!isExternalWebUrl && newTabBtn) {
+            newTabBtn.classList.add('opacity-50', 'pointer-events-none');
+          }
           player.src = "";
           player.classList.add('hidden');
           loader.classList.add('hidden');
