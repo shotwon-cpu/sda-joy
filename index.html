@@ -1904,6 +1904,12 @@
           embedSrc = `https://www.youtube.com/embed/live_stream?channel=${encodeURIComponent(rawLiveSource)}&autoplay=1&rel=0`;
         }
 
+        const isExternalWebUrl = /^https?:\/\//i.test(rawLiveSource) && !liveVideoId;
+
+        if (embedSrc || isExternalWebUrl) {
+          if (newTabBtn) newTabBtn.classList.remove('opacity-50', 'pointer-events-none');
+        }
+
         if (embedSrc) {
           if (newTabBtn) newTabBtn.classList.remove('opacity-50', 'pointer-events-none');
           if (noVideoMsg) noVideoMsg.classList.add('hidden');
@@ -2289,6 +2295,7 @@
         targetUrl = (window.currentTab === 'a') ? data.youtube_a : (window.currentTab === 'b') ? data.youtube_b : data.youtube_c;
       }
 
+      targetUrl = String(targetUrl || "").trim();
       const videoId = window.extractYouTubeId(targetUrl);
       let embedUrlToOpen = "";
       let pageTitle = "교과해설 영상";
@@ -2323,6 +2330,12 @@
           `);
           newWindow.document.close();
         } else {
+          alert("팝업 차단이 설정되어 있습니다. 브라우저 설정에서 팝업 차단을 해제해 주세요.");
+        }
+      } else if (/^https?:\/\//i.test(targetUrl)) {
+        // 유튜브 ID가 없는 일반 웹 주소(예: sda.miraso.org/...)는 새 창으로 직접 열기
+        const opened = window.open(targetUrl, '_blank', 'noopener,noreferrer');
+        if (!opened) {
           alert("팝업 차단이 설정되어 있습니다. 브라우저 설정에서 팝업 차단을 해제해 주세요.");
         }
       } else {
