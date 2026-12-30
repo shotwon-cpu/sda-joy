@@ -1197,9 +1197,16 @@
       }
     };
 
+    // 암송 기록·퍼즐 진도 저장 키. 2026년 기록은 연도 없이 주차 번호로 저장되어 있어 그대로 두고,
+    // 2027년부터는 "2027-1"처럼 연도를 붙여 작년 기록과 섞이지 않게 합니다.
+    window.getWeekKey = function(item, index) {
+      const week = String(item?.week || (index + 1));
+      const year = window.getValidDate(item?.date)?.getFullYear();
+      return (year && year > 2026) ? `${year}-${week}` : week;
+    };
+
     window.getCurrentWeekKey = function() {
-      const data = window.sheetData[window.currentIndex];
-      return String(data?.week || (window.currentIndex + 1));
+      return window.getWeekKey(window.sheetData[window.currentIndex], window.currentIndex);
     };
 
     window.openPuzzleModal = function() {
@@ -1602,7 +1609,7 @@
       const data = window.sheetData[window.currentIndex];
       if (!data) return;
 
-      const weekKey = String(data.week || (window.currentIndex + 1));
+      const weekKey = window.getCurrentWeekKey();
 
       if (isFromPuzzle) {
         window.recitedWeeks[weekKey] = true;
@@ -1658,7 +1665,7 @@
           
           if (window.sheetData && window.sheetData.length > 0) {
             const data = window.sheetData[window.currentIndex];
-            const weekKey = String(data.week || (window.currentIndex + 1));
+            const weekKey = window.getCurrentWeekKey();
             window.updateDailyReciteButtonUI(!!window.recitedWeeks[weekKey]);
           }
         }
@@ -1759,7 +1766,7 @@
       window.applyVerseMasking();
       window.applyMainVerseFontSize();
 
-      const weekKey = String(data.week || (window.currentIndex + 1));
+      const weekKey = window.getCurrentWeekKey();
       window.updateDailyReciteButtonUI(!!window.recitedWeeks[weekKey]);
 
       const teacherA = (data && data.teacher_a && data.teacher_a.trim() !== '') ? data.teacher_a.trim() : window.DEFAULT_TEACHERS.a;
@@ -2485,7 +2492,7 @@
       filteredData.forEach(item => {
         const div = document.createElement('div');
         const isCurrent = (item.originalIndex === window.currentIndex);
-        const itemWeekKey = String(item.week || (item.originalIndex + 1));
+        const itemWeekKey = window.getWeekKey(item, item.originalIndex);
         const isRecited = !!window.recitedWeeks[itemWeekKey];
 
         div.className = `p-5 border rounded-2xl cursor-pointer transition relative ${isCurrent ? 'bg-indigo-50 border-indigo-200 shadow-md' : 'bg-slate-50 hover:bg-slate-100 border-slate-200'}`;
